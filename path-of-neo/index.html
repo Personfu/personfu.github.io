@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Player removed · Personfu</title>
+  <meta http-equiv="refresh" content="3; url=../nullsec/">
+  <title>Continue to NULLSEC · Personfu</title>
   <style>
     :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#07100c;color:#d9eadf}
     body{max-width:42rem;margin:12vh auto;padding:1.5rem;line-height:1.6}
@@ -12,13 +13,15 @@
   </style>
 </head>
 <body>
-  <h1>This player has been removed</h1>
-  <p>The previous browser player is no longer available.</p>
+  <h1>Continue to NULLSEC</h1>
+  <p>The previous browser player has been replaced by FLLC’s original Unity game.</p>
+  <p><a href="../nullsec/">Open NULLSEC</a></p>
   <p><a href="../">Return to Personfu’s desktop</a></p>
   <script>
+    const continueToGame = () => window.location.replace('../nullsec/');
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./neo-local-sw.js', {scope:'./', updateViaCache:'none'}).catch(() => {});
-    }
+      navigator.serviceWorker.register('./neo-local-sw.js', {scope:'./', updateViaCache:'none'}).then(continueToGame, continueToGame);
+    } else continueToGame();
   </script>
 </body>
 </html>

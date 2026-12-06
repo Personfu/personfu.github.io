@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Personfu CyberWorld — Operator Desktop</title>
-<meta name="description" content="PersonFu Network operator desktop: launch live planetary intelligence, public-source research, CyberWorld, Rock Replicas, NASA ASCEND, membership, billing, and open source projects from one working gateway.">
+<meta name="description" content="PersonFu Network operator desktop: launch NULLSEC, CyberWorld, live planetary intelligence, public-source research, Rock Replicas, NASA ASCEND, and original projects from one searchable gateway.">
 <link rel="canonical" href="https://personfu.github.io/">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -129,6 +129,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;back
 }
 @media(max-width:360px){.brief-link{padding:8px}.brief-link strong{font-size:10px}}
 </style>
+<link rel="stylesheet" href="desktop-upgrade.css">
 </head>
 <body>
 
@@ -140,18 +141,39 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;back
   <aside id="mission-brief" aria-label="Choose a PersonFu mission">
   <div class="brief-inner">
     <div class="brief-kicker"><span class="brief-dot"></span> PERSONFU NETWORK // FLLC UPLINK</div>
-    <div class="brief-title">PICK YOUR FIRST SIGNAL.</div>
+    <h1 class="brief-title">PICK YOUR FIRST SIGNAL.</h1>
     <p class="brief-copy">Enter the playable cyber city. Reconstruct a signal, see the network, and contain the threat in Codebreaker: Ascension.</p>
+    <section class="nullsec-feature" aria-labelledby="nullsec-heading">
+      <div class="feature-tag"><span aria-hidden="true">◈</span> FLLC / UNITY SPARK</div>
+      <h2 id="nullsec-heading">NULLSEC</h2>
+      <p>Our Unity-built game has a new home on the desktop.</p>
+      <a href="nullsec/" class="nullsec-launch" data-desktop-launch="nullsec">Open NULLSEC <span aria-hidden="true">↗</span></a>
+    </section>
     <nav class="brief-paths" aria-label="Start exploring PersonFu">
       <a class="brief-link primary" href="play-cyberworld/"><strong>PLAY CYBERWORLD ↗</strong><em>Codebreaker: Ascension. Seven connected operations in a living cyber city.</em><small>FREE // NO ACCOUNT // PLAY NOW</small></a>
       <a class="brief-link" href="https://www.fllc.net/skyops"><strong>EXPLORE LIVE WORLD ↗</strong><em>Map layers with source and freshness context.</em><small>PUBLIC // EXPLORE</small></a>
       <a class="brief-link" href="signal-vault.html"><strong>PLAY SIGNAL VAULT ↗</strong><em>Four original, browser-only defensive puzzles.</em><small>PUBLIC // PLAY NOW</small></a>
     </nav>
     <div class="brief-more"><a href="repo-atlas.html">BROWSE REPO ATLAS ↗</a><a href="https://www.fllc.net/about/projects">FLLC CONSTELLATION ↗</a><a href="https://www.fllc.net/services">SERVICES ↗</a></div>
-    <div class="brief-status"><span>ONE TAP ON TOUCH</span><span>DOUBLE-CLICK DESKTOP ICONS</span></div>
+    <div class="brief-status"><span>ONE TAP ON TOUCH</span><span>DOUBLE-CLICK DESKTOP ICONS</span><span>CTRL / ⌘ K TO FIND AN APP</span></div>
   </div>
   </aside>
+  <section id="desktop-launcher" aria-label="Find a desktop application">
+    <div class="launcher-titlebar"><h2>APPLICATIONS</h2><span id="desktop-total"></span></div>
+    <div class="launcher-search-row">
+      <label class="desktop-search-label" for="desktop-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search desktop applications</span><input id="desktop-search" type="search" autocomplete="off" placeholder="Find a game, project, or tool…" aria-controls="icon-grid"></label>
+      <button id="desktop-command" class="desktop-tool-button" type="button" title="Open quick launcher (Control or Command K)">Quick launch <kbd>⌘ / Ctrl K</kbd></button>
+    </div>
+    <nav id="desktop-categories" aria-label="Filter desktop applications"></nav>
+    <div class="launcher-bottom-row">
+      <p id="desktop-result-count" role="status" aria-live="polite"></p>
+      <div class="desktop-view" role="group" aria-label="Application view"><button id="desktop-view-icons" type="button" aria-pressed="true">Icons</button><button id="desktop-view-details" type="button" aria-pressed="false">Details</button></div>
+    </div>
+    <div class="desktop-memory"><label><input id="desktop-remember" type="checkbox"> Remember shortcuts on this device</label><span id="desktop-memory-note">Pins and recent apps stay in this tab.</span></div>
+  </section>
+  <section id="desktop-recents" aria-label="Recently opened applications" hidden><h2>CONTINUE EXPLORING</h2><div id="desktop-recent-items"></div></section>
   <div class="icon-grid" id="icon-grid" aria-label="PersonFu desktop applications"></div>
+  <div id="desktop-empty" hidden><strong>No matching applications.</strong><p>Try another word or show the full desktop.</p><button id="desktop-reset" type="button">Show all applications</button></div>
 </div>
 
 <!-- taskbar -->
@@ -173,7 +195,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;back
     </div>
     <div class="sm-items" id="sm-items"></div>
     <div class="sm-empty" id="sm-empty">NO MODULE MATCHES THAT SIGNAL.</div>
-    <div class="sm-foot"><span>ENTER LAUNCHES FIRST RESULT</span><span>ESC CLOSES</span></div>
+    <div class="sm-foot"><span>↑ ↓ SELECT · ENTER LAUNCHES</span><span>ESC CLOSES</span></div>
   </div>
 </div>
 
@@ -250,6 +272,7 @@ const APPS=[
   {id:'cameras',     icon:'📹', label:'Camera Atlas',         url:'https://www.fllc.net/cameras', desc:'Official public camera directories and live views', openTab:true},
   {id:'intel',       icon:'🧠', label:'Intelligence Desk',    url:'https://www.fllc.net/intelligence', desc:'Defensive briefings, world monitoring, and OSINT', openTab:true},
   {id:'cyberworld',  icon:'🌐', label:'CyberWorld Ascension', url:'play-cyberworld/', desc:'Free playable cyber city: Codebreaker campaign, Overclock, downloadable evidence and containment', openTab:true},
+  {id:'nullsec',     icon:'◈', label:'NULLSEC', url:'nullsec/', desc:'FLLC’s original game built with Unity Spark', openTab:true},
   {id:'membergrid',  icon:'🪪', label:'FLLC Member Grid', url:'https://www.fllc.net/cyberworld', desc:'Existing protected FLLC member game and services', openTab:true},
   {id:'training',    icon:'🎓', label:'Operator Academy',     url:'https://www.fllc.net/training', desc:'Structured defensive learning and scoped practice', openTab:true},
   {id:'projects',    icon:'✨', label:'FLLC Constellation',   url:'https://www.fllc.net/about/projects', desc:'Every working FLLC system in one explorable directory', openTab:true},
@@ -281,6 +304,7 @@ const APPS=[
 let zTop=100, openWins={};
 
 function openApp(app){
+  window.PersonfuDesktop?.recordLaunch(app);
   if(openWins[app.id]){focusWin(app.id);return;}
   if(app.ext){window.open(app.url,'_blank','noopener,noreferrer');return;}
   if(app.openTab){window.open(app.url,'_blank','noopener,noreferrer');return;}
@@ -480,9 +504,10 @@ const smEmpty=document.getElementById('sm-empty');
 
 function filterStartMenu(){
   const term=smSearch.value.trim().toLowerCase();
+  const terms=term.split(/\s+/).filter(Boolean);
   let shown=0;
   document.querySelectorAll('#sm-items .sm-item').forEach(item=>{
-    const match=!term||item.dataset.search.includes(term);
+    const match=terms.every(needle=>item.dataset.search.includes(needle));
     item.style.display=match?'grid':'none';
     if(match)shown++;
   });
@@ -505,9 +530,7 @@ smSearch.addEventListener('keydown',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
-  const target=e.target;
-  const typing=target&&(['INPUT','TEXTAREA','SELECT'].includes(target.tagName)||target.isContentEditable);
-  if(!typing&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();toggleStart(true);}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();toggleStart(true);}
   if(e.key==='Escape')toggleStart(false);
 });
 document.addEventListener('click',e=>{if(!e.target.closest('#start-menu')&&!e.target.closest('#start-btn'))toggleStart(false);});
@@ -523,5 +546,6 @@ tickClock();setInterval(tickClock,1000);
 
 // Start on plain desktop. Modules launch only on explicit user action.
 </script>
+<script src="desktop-upgrade.js"></script>
 </body>
 </html>

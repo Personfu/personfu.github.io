@@ -32,7 +32,7 @@ async function retirePlayer() {
     await Promise.allSettled(windows.map(client => {
       const url = new URL(client.url);
       return url.origin === retirementScope.origin && url.pathname.startsWith(retirementScope.pathname)
-        ? client.navigate(new URL('/', retirementScope).href) : Promise.resolve();
+        ? client.navigate(new URL('/nullsec/', retirementScope).href) : Promise.resolve();
     }));
   } catch (_) {
     // A closed/inaccessible window must not prevent private cache cleanup.

@@ -1,0 +1,67 @@
+/* Scoped discovery layer: the classic desktop and window manager stay intact. */
+:root{--deck-line:rgba(108,220,231,.26);--deck-surface:#071326;--deck-text:#d8f8ff}
+#mission-brief{max-height:calc(100vh - 58px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#37768c #071120}
+[hidden]{display:none!important}
+#desktop{padding-top:14px}
+#desktop-launcher{position:sticky;top:0;z-index:5;margin:0 4px 14px;border:1px solid #356c86;background:#061022;box-shadow:0 10px 28px rgba(0,0,0,.34);color:var(--deck-text);user-select:text}
+.launcher-titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;background:linear-gradient(90deg,#111c63,#431877);border-bottom:1px solid #568ca0}
+.launcher-titlebar h2{font:400 16px 'VT323',monospace;letter-spacing:1.5px;color:#fff}
+#desktop-total{font-size:8px;letter-spacing:1px;color:#b6d9ef}
+.launcher-search-row{display:flex;gap:8px;padding:10px}
+.desktop-search-label{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:0 9px;border:1px solid #57929e;background:#020915;color:#83f2db}
+.desktop-search-label>span[aria-hidden]{font-size:24px}
+#desktop-search{width:100%;min-width:0;height:36px;border:0;background:transparent;color:#f1fcff;font:400 11px 'Share Tech Mono',monospace;outline:none}
+#desktop-search::placeholder{color:#94b0c2}
+.desktop-search-label:focus-within{outline:2px solid var(--neon);outline-offset:2px}
+.desktop-tool-button,.desktop-view button,#desktop-reset{border:1px solid #547a91;background:#142440;color:#d9faff;padding:7px 10px;font:400 10px 'Share Tech Mono',monospace;cursor:pointer}
+.desktop-tool-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.desktop-tool-button kbd{font:400 8px 'Share Tech Mono',monospace;color:#8eafca}
+#desktop-categories{display:flex;gap:5px;padding:0 10px 10px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#376d83 transparent}
+.desktop-category{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:5px 9px;border:1px solid #284b67;background:#0b192c;color:#a9c8d9;font:400 10px 'Share Tech Mono',monospace;cursor:pointer}
+.desktop-category span{font-size:8px;color:#87a1ba}
+.desktop-category[aria-pressed="true"]{border-color:var(--neon);background:#073f42;color:#d3fff2}
+.desktop-category[aria-pressed="true"] span{color:#a4e4d4}
+.launcher-bottom-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid var(--deck-line)}
+#desktop-result-count{font-size:9px;color:#8facbf;line-height:1.4}
+.desktop-view{display:flex;gap:2px;flex:0 0 auto}.desktop-view button{padding:4px 7px;font-size:9px}
+.desktop-view button[aria-pressed="true"]{background:#b8c9d2;color:#04131f;border-color:#e2f5fd}
+.desktop-memory{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border-top:1px solid rgba(108,220,231,.15);font-size:8px;color:#8aa6bc}
+.desktop-memory label{display:flex;align-items:center;gap:6px;line-height:1.5;cursor:pointer}.desktop-memory input{accent-color:#00cfa9}
+#desktop-recents{margin:0 5px 14px;padding-bottom:12px;border-bottom:1px solid var(--deck-line);color:#c5e4ee}
+#desktop-recents h2{font:400 11px 'Share Tech Mono',monospace;letter-spacing:1.1px;margin:0 0 7px}
+#desktop-recent-items{display:flex;flex-wrap:wrap;gap:6px}
+.recent-app{display:flex;align-items:center;gap:7px;min-height:30px;padding:6px 9px;border:1px solid #31516b;background:#0a1c30;color:#d7f5f8;font:400 9px 'Share Tech Mono',monospace;cursor:pointer}
+.recent-app span:first-child{font-size:15px}
+#icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;padding:4px;align-content:start}
+.desktop-shortcut{position:relative;min-width:0;border:1px solid transparent;border-radius:2px;background:rgba(4,15,31,.38)}
+.desktop-shortcut:hover,.desktop-shortcut:focus-within{border-color:#2f7690;background:rgba(14,42,64,.72)}
+#icon-grid .icon{width:100%;min-height:110px;gap:5px;padding:11px 8px 9px;border:0;background:transparent;color:#fff;font:inherit}
+#icon-grid .icon:hover{border:0;background:transparent}
+#icon-grid .icon.selected{background:rgba(40,67,139,.42)}
+#icon-grid .icon-label{max-width:100%;font-size:10px;line-height:1.35}
+#icon-grid .icon-img{font-size:29px}
+.shortcut-description{display:none}
+.shortcut-pin{position:absolute;right:1px;top:1px;z-index:1;width:27px;height:27px;border:0;background:transparent;color:#8ea9bd;font:400 18px 'Share Tech Mono',monospace;cursor:pointer}
+.shortcut-pin[aria-pressed="true"]{color:#61ffd6;text-shadow:0 0 8px rgba(0,255,204,.6)}
+.shortcut-pin:hover{background:#15304b;color:#fff}
+#icon-grid[data-view="details"]{grid-template-columns:1fr;gap:5px}
+#icon-grid[data-view="details"] .desktop-shortcut{padding-right:36px;border-color:#1c3c58}
+#icon-grid[data-view="details"] .icon{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;gap:3px 10px;align-items:center;min-height:66px;padding:8px 10px;text-align:left}
+#icon-grid[data-view="details"] .icon-img{grid-row:1/3;width:38px;height:38px;font-size:25px}
+#icon-grid[data-view="details"] .icon-label{text-align:left;font-size:11px;text-shadow:none}
+#icon-grid[data-view="details"] .shortcut-description{display:block;font-size:9px;line-height:1.5;color:#8eafc4;text-align:left;font-weight:400}
+#icon-grid[data-view="details"] .shortcut-pin{top:50%;transform:translateY(-50%)}
+#desktop-empty{margin:4px;padding:30px 20px;border:1px dashed #3a617c;background:rgba(4,15,31,.8);color:#c2e4ee;text-align:center;font-size:11px;line-height:1.7}
+#desktop-empty strong{font-size:14px;color:#f0fcff}#desktop-empty p{margin:7px 0 15px;color:#94b1c3}
+.nullsec-feature{position:relative;margin-top:16px;padding:17px;border:1px solid #4c6091;background:linear-gradient(125deg,rgba(15,30,62,.98),rgba(49,10,74,.93));overflow:hidden}
+.nullsec-feature::after{content:'';position:absolute;width:140px;height:140px;right:-60px;top:-50px;border:1px solid #56629c;transform:rotate(45deg);pointer-events:none}
+.feature-tag{color:#b3c6e9;font-size:8px;letter-spacing:1.8px}.feature-tag span{color:#66ffe1}
+.nullsec-feature h2{margin-top:9px;color:#fff;font:400 39px/.95 'VT323',monospace;letter-spacing:4px;text-shadow:0 0 18px #7d31b9}
+.nullsec-feature p{margin:9px 0 13px;max-width:280px;font-size:10px;line-height:1.55;color:#b5cbe0}
+.nullsec-launch{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:36px;padding:9px 11px;background:#8bffdb;border:1px solid #bcffe9;color:#05241f;text-decoration:none;font-size:11px;font-weight:700}
+.nullsec-launch:hover{background:#e1fff6;color:#001d16}
+.sm-item:focus-visible{background:#000080;color:#fff;outline:1px dashed #fff;outline-offset:-3px}.sm-item:focus-visible .sm-item-desc{color:#d8e9ff}
+.desktop-category:focus-visible,.desktop-tool-button:focus-visible,.desktop-view button:focus-visible,.shortcut-pin:focus-visible,.recent-app:focus-visible,#desktop-reset:focus-visible,.nullsec-launch:focus-visible,#icon-grid .icon:focus-visible{outline:2px solid #b6fff1;outline-offset:2px}
+@media(max-width:1100px) and (min-width:721px){#desktop{padding-right:392px}#mission-brief{width:360px;right:14px;top:14px}.brief-inner{padding:16px}.brief-title{font-size:28px}.brief-paths{grid-template-columns:1fr}.brief-link{min-height:64px}.brief-link em{max-width:270px}.brief-copy{font-size:10px}.brief-status{margin-top:9px;padding-top:8px}.nullsec-feature{padding:14px}.desktop-tool-button kbd{display:none}}
+@media(max-width:720px){#desktop{padding-top:8px}#mission-brief{max-height:none;overflow:hidden}#desktop-launcher{margin:0 0 12px}.launcher-search-row{padding:9px}.desktop-tool-button{padding:6px 8px;font-size:9px}.desktop-tool-button kbd{display:none}#desktop-categories{padding:0 9px 9px}.desktop-category{min-height:38px;padding:7px 10px}.launcher-bottom-row{padding:8px 9px}.desktop-memory{padding:8px 9px;gap:3px}#desktop-memory-note{font-size:8px}#icon-grid{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}.shortcut-pin{width:32px;height:32px}.recent-app{min-height:38px}.nullsec-feature{margin-top:12px;padding:14px}.nullsec-feature h2{font-size:36px}.nullsec-launch{min-height:40px}.brief-paths{margin-top:12px}.brief-status{gap:4px}.brief-status span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.nullsec-feature h2,.shortcut-pin[aria-pressed="true"]{text-shadow:none}}
