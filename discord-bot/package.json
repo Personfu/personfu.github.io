@@ -13,10 +13,10 @@
     "discord.js": "^14.14.1",
     "dotenv": "^16.4.5",
     "node-fetch": "^2.7.0",
-    "node-cron": "^3.0.3"
+    "node-cron": "^4.6.0"
   },
   "overrides": {
-    "undici": "6.24.1"
+    "undici": "6.29.2"
   },
 
   "engines": {

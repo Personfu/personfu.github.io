@@ -2,6 +2,7 @@
 node_modules/
 package-lock.json
 !/package-lock.json
+!/discord-bot/package-lock.json
 !/msf-service/package-lock.json
 !/multiplayer-server/package-lock.json
 

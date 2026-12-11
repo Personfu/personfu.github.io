@@ -34,7 +34,7 @@ jobs:
         with:
           node-version: '24.22.1'
           cache: 'npm'
-          cache-dependency-path: discord-bot/package.json
+          cache-dependency-path: discord-bot/package-lock.json
 
       - name: Install dependencies
         working-directory: discord-bot
@@ -72,6 +72,8 @@ jobs:
           echo "✓ Slash commands registered. They will appear in Discord within ~1 hour."
 
       - name: Log deploy summary
+        env:
+          DEPLOY_REASON: ${{ github.event.inputs.reason }}
         run: |
           echo "═══════════════════════════════════════════════"
           echo "  FLLC CyberWorld Bot — Command Deploy Complete"
@@ -79,6 +81,6 @@ jobs:
           echo "  Guild: 1159996494691188765"
           echo "  Trigger: ${{ github.event_name }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "  Reason: ${{ github.event.inputs.reason }}"
+            echo "  Reason: $DEPLOY_REASON"
           fi
           echo "═══════════════════════════════════════════════"
